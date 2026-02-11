@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.security-assessment</groupId>
+	<artifactId>security-assessment</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging> <!-- MUST be pom for aggregator -->
+
+	<name>security-assessment</name>
+	<description>Demo project for Spring Boot multi-module</description>
+
+	<!-- Spring Boot parent for version management -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.2.2</version>
+		<relativePath/> <!-- do not look locally -->
+	</parent>
+
+	<modules>
+		<module>core-security-starter</module>
+		<module>sample-application</module>
+	</modules>
+
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+
+</project>

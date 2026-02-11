@@ -1,0 +1,3 @@
+com.security.core.config.CoreSecurityAutoConfiguration
+com.security.core.config.SecurityConfig
+com.security.core.config.CoreWebAutoConfiguration

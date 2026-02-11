@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: sample-application
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+security:
+  jwt:
+    # Must be at least 64 characters for HS512
+    secret: mySecretKeyForJWTTokenGenerationAndValidation1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+    expiration: 86400000
+    refresh-expiration: 604800000
+    token-prefix: "Bearer "
+    token-header: "Authorization"
+  public-endpoints:
+    - /api/auth/**
+    - /api/public/**
+    - /h2-console/**
+    - /swagger-ui/**
+    - /v3/api-docs/**
+    - /error         # ADD THIS
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.security: DEBUG
+    org.springframework.security: DEBUG
