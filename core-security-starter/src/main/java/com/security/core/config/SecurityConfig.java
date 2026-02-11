@@ -28,7 +28,7 @@ public class SecurityConfig {
     private final UserDetailsService userDetailsService;
     private final SecurityProperties securityProperties;
     private final PasswordEncoder passwordEncoder;
-    private final RequestLoggingFilter requestLoggingFilter;
+  //  private final RequestLoggingFilter requestLoggingFilter;
 
 
     @Bean
@@ -63,8 +63,8 @@ public class SecurityConfig {
                     auth.anyRequest().authenticated();
                 })
                 .authenticationProvider(authenticationProvider())
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterAfter(requestLoggingFilter, JwtAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+               // .addFilterAfter(requestLoggingFilter, JwtAuthenticationFilter.class);
         return http.build();
     }
 }
